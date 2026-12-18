@@ -1,0 +1,9 @@
+openai>=1.40
+httpx
+trafilatura
+ddgs
+pyyaml
+python-dotenv
+jinja2
+markdown
+pytest

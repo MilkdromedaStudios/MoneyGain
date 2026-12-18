@@ -1,0 +1,73 @@
+# ---- What the site is about. THE most important setting. ----
+niche:
+  name: "Budget home office gear"
+  description: "Practical, honest guides for people setting up a productive home office on a budget."
+  audience: "Remote workers and students with limited budgets"
+  subreddits: ["homeoffice", "remotework", "BudgetAudiophile"]   # trend sources
+  hn_keywords: ["remote work setup", "standing desk", "ergonomic"]
+
+# Products you hold affiliate links for. The writer may recommend these ONLY when relevant.
+affiliate_links: []
+#  - name: "Example ergonomic chair"
+#    url: "https://www.amazon.com/dp/XXXX?tag=YOURTAG-20"
+
+# ---- Safety / quality rails (autonomous mode) ----
+limits:
+  posts_per_day: 2           # keep low: mass AI content gets search-penalised
+  min_critique_score: 8      # 1-10; drafts below this after revisions are discarded
+  max_revisions: 2
+  max_pages_fetched: 5
+  cycle_interval_minutes: 360
+
+site:
+  title: "Budget Desk"
+  base_url: "https://example.pages.dev"
+  cloudflare_project: "budget-desk"   # Cloudflare Pages project name
+
+# ---- Free LLM providers. One key per provider, rotated across providers. ----
+# Each entry: OpenAI-compatible base_url, env var holding the key, models per tier,
+# and the free-tier limits you want to stay under. Providers without a key are skipped.
+# Model names change often: check each provider's docs if a call returns 404.
+providers:
+  - name: groq
+    base_url: https://api.groq.com/openai/v1
+    key_env: GROQ_API_KEY
+    models: {fast: llama-3.1-8b-instant, strong: llama-3.3-70b-versatile}
+    rpm: 25
+    rpd: 900
+  - name: gemini
+    base_url: https://generativelanguage.googleapis.com/v1beta/openai/
+    key_env: GEMINI_API_KEY
+    models: {fast: gemini-2.5-flash-lite, strong: gemini-2.5-flash}
+    rpm: 8
+    rpd: 200
+  - name: cerebras
+    base_url: https://api.cerebras.ai/v1
+    key_env: CEREBRAS_API_KEY
+    models: {fast: llama3.1-8b, strong: llama-3.3-70b}
+    rpm: 25
+    rpd: 900
+  - name: mistral
+    base_url: https://api.mistral.ai/v1
+    key_env: MISTRAL_API_KEY
+    models: {fast: mistral-small-latest, strong: mistral-medium-latest}
+    rpm: 1
+    rpd: 500
+  - name: openrouter
+    base_url: https://openrouter.ai/api/v1
+    key_env: OPENROUTER_API_KEY
+    models: {fast: "meta-llama/llama-3.3-70b-instruct:free", strong: "meta-llama/llama-3.3-70b-instruct:free"}
+    rpm: 15
+    rpd: 45
+  - name: github
+    base_url: https://models.github.ai/inference
+    key_env: GITHUB_MODELS_TOKEN
+    models: {fast: openai/gpt-4.1-mini, strong: openai/gpt-4.1}
+    rpm: 10
+    rpd: 50
+  - name: cloudflare
+    base_url: "https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/ai/v1"
+    key_env: CLOUDFLARE_API_TOKEN
+    models: {fast: "@cf/meta/llama-3.1-8b-instruct", strong: "@cf/meta/llama-3.3-70b-instruct-fp8-fast"}
+    rpm: 30
+    rpd: 300

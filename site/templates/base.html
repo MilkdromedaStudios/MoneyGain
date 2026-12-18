@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{{ site.title }}{% endblock %}</title>
+<meta name="description" content="{% block desc %}{{ niche.description }}{% endblock %}">
+<style>
+  :root { --fg:#1d1d1f; --muted:#6b6b70; --accent:#2a6df4; --bg:#fff; --line:#e6e6ea; }
+  @media (prefers-color-scheme: dark) { :root { --fg:#ececef; --muted:#9a9aa2; --accent:#7aa5ff; --bg:#141416; --line:#2a2a2e; } }
+  body { margin:0; background:var(--bg); color:var(--fg); font:17px/1.65 system-ui, -apple-system, Segoe UI, sans-serif; }
+  .wrap { max-width:720px; margin:0 auto; padding:24px 20px 64px; }
+  header a { color:var(--fg); text-decoration:none; font-weight:700; font-size:1.25rem; }
+  a { color:var(--accent); }
+  h1 { line-height:1.2; font-size:2rem; margin:32px 0 8px; }
+  .meta, footer { color:var(--muted); font-size:.9rem; }
+  .post-list { list-style:none; padding:0; }
+  .post-list li { padding:16px 0; border-bottom:1px solid var(--line); }
+  .post-list a { font-size:1.15rem; font-weight:600; text-decoration:none; }
+  footer { margin-top:48px; padding-top:16px; border-top:1px solid var(--line); }
+  table { border-collapse:collapse; width:100%; } td, th { border:1px solid var(--line); padding:6px 10px; }
+</style>
+</head>
+<body><div class="wrap">
+<header><a href="/">{{ site.title }}</a></header>
+{% block content %}{% endblock %}
+<footer>
+  Articles on this site are researched and drafted with AI assistance, with sources linked.
+  Some links are affiliate links: if you buy through them we may earn a commission at no extra cost to you.
+</footer>
+</div></body>
+</html>

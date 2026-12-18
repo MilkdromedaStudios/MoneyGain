@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<p class="meta">{{ niche.description }}</p>
+<ul class="post-list">
+{% for p in posts %}
+  <li><a href="/{{ p.slug }}/">{{ p.title }}</a><div class="meta">{{ p.date }} · {{ p.summary }}</div></li>
+{% else %}
+  <li>No posts yet.</li>
+{% endfor %}
+</ul>
+{% endblock %}
