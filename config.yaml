@@ -1,15 +1,15 @@
 # ---- What the site is about. THE most important setting. ----
 niche:
-  name: "Budget home office gear"
-  description: "Practical, honest guides for people setting up a productive home office on a budget."
-  audience: "Remote workers and students with limited budgets"
-  subreddits: ["homeoffice", "remotework", "BudgetAudiophile"]   # trend sources
-  hn_keywords: ["remote work setup", "standing desk", "ergonomic"]
+  name: "Indie game dev tools"
+  description: "Practical, honest guides to the engines, assets, plugins, hardware and learning resources that solo and small-team game developers actually use."
+  audience: "Solo and small-team indie game developers, including Roblox creators, often on tight budgets"
+  subreddits: ["gamedev", "IndieDev", "godot", "Unity3D", "robloxgamedev"]   # trend sources
+  hn_keywords: ["game engine", "indie game", "godot", "game development"]
 
 # Products you hold affiliate links for. The writer may recommend these ONLY when relevant.
 affiliate_links: []
-#  - name: "Example ergonomic chair"
-#    url: "https://www.amazon.com/dp/XXXX?tag=YOURTAG-20"
+#  - name: "Example asset pack or course"
+#    url: "https://example.com/product?ref=YOURTAG"
 
 # ---- Safety / quality rails (autonomous mode) ----
 limits:
@@ -20,9 +20,9 @@ limits:
   cycle_interval_minutes: 360
 
 site:
-  title: "Budget Desk"
-  base_url: "https://example.pages.dev"
-  cloudflare_project: "budget-desk"   # Cloudflare Pages project name
+  title: "Indie Dev Toolbox"
+  base_url: "https://indie-dev-toolbox.pages.dev"
+  cloudflare_project: "indie-dev-toolbox"   # Cloudflare Pages project name
 
 # ---- Free LLM providers. One key per provider, rotated across providers. ----
 # Each entry: OpenAI-compatible base_url, env var holding the key, models per tier,
